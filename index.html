@@ -13,9 +13,11 @@
 </head>
 <body class="min-h-screen p-6 md:p-10 flex justify-center">
     <div class="w-full max-w-6xl">
+        <!-- 顶部区域 -->
         <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-6">
             <div class="flex items-start gap-4">
-                <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shrink-0 border-4 border-[#3b82f6] mt-1">
+                <!-- 顶部 Logo，可换图 -->
+                <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shrink-0 border-4 border-[#3b82f6] mt-1 overflow-hidden">
                     <i class="fa-solid fa-robot text-[#3b82f6] text-2xl"></i>
                 </div>
                 <div class="flex flex-col">
@@ -55,6 +57,7 @@
             </div>
         </div>
 
+        <!-- 搜索框 -->
         <div class="mt-2">
             <div class="relative w-full">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-4">
@@ -64,6 +67,7 @@
             </div>
         </div>
 
+        <!-- 分类和资源列表 -->
         <div id="categoryBar" class="flex flex-wrap gap-2 mt-4"></div>
         <div id="resourceList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
     </div>
@@ -130,15 +134,24 @@
             }
 
             list.innerHTML = filtered.map(r => `
-                <a href="${r.url}" target="_blank" rel="noopener" class="card-bg rounded-xl p-5 hover:border-blue-500 transition group flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">${r.category}</span>
-                        <h3 class="font-bold text-lg mt-3 group-hover:text-blue-400 transition">${r.title}</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-2">${r.desc || ''}</p>
+                <a href="${r.url}" target="_blank" rel="noopener" class="card-bg rounded-xl overflow-hidden hover:border-blue-500 transition group flex flex-col justify-between">
+                    <!-- 封面图区域 -->
+                    <div class="w-full h-40 bg-[#1a1f2e] overflow-hidden">
+                        ${r.image 
+                            ? `<img src="${r.image}" alt="${r.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">` 
+                            : `<div class="w-full h-full flex items-center justify-center text-gray-600"><i class="fa-regular fa-image text-3xl"></i></div>`
+                        }
                     </div>
-                    <div class="mt-4 flex items-center justify-between text-xs text-gray-500">
-                        <span>点击跳转 PikPak</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square group-hover:text-blue-400 transition"></i>
+                    <div class="p-4 flex flex-col flex-1 justify-between">
+                        <div>
+                            <span class="text-xs px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">${r.category}</span>
+                            <h3 class="font-bold text-lg mt-2 group-hover:text-blue-400 transition">${r.title}</h3>
+                            <p class="text-sm text-gray-400 mt-1 line-clamp-2">${r.desc || ''}</p>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between text-xs text-gray-500">
+                            <span>点击跳转 PikPak</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square group-hover:text-blue-400 transition"></i>
+                        </div>
                     </div>
                 </a>
             `).join('');
